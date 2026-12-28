@@ -1,0 +1,299 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T17:30:00Z"
+ },
+ "title": "vishalkhare.in prototypes",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "AI.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 7995,
+   "title": "Desktop, light",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AIDark.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 7995,
+   "title": "Desktop, dark",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mobile.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Home",
+   "is_interactive": true,
+   "radius": 28,
+   "expand": "fill"
+  },
+  "MobileAbout.dc.html": {
+   "x": 3510,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: About",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileEducation.dc.html": {
+   "x": 3980,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Education and patents",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileResearch.dc.html": {
+   "x": 4450,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Research",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileWriting.dc.html": {
+   "x": 4920,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Writing",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileExperience.dc.html": {
+   "x": 7270,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Experience",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileRole.dc.html": {
+   "x": 7740,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Role opened",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileContact.dc.html": {
+   "x": 8680,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Contact",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileDark.dc.html": {
+   "x": 3040,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Home",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileAboutDark.dc.html": {
+   "x": 3510,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: About",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileEducationDark.dc.html": {
+   "x": 3980,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Education and patents",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileResearchDark.dc.html": {
+   "x": 4450,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Research",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileWritingDark.dc.html": {
+   "x": 4920,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Writing",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileExperienceDark.dc.html": {
+   "x": 7270,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Experience",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileRoleDark.dc.html": {
+   "x": 7740,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Role opened",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileContactDark.dc.html": {
+   "x": 8680,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Contact",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileRedis.dc.html": {
+   "x": 5390,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light: Redis posts",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileRedisDark.dc.html": {
+   "x": 5390,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark: Redis posts",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "MobileSystems.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 5860,
+   "y": 0,
+   "title": "Light: Systems"
+  },
+  "MobileSystems2.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 6330,
+   "y": 0,
+   "title": "Light: Systems, scrolled"
+  },
+  "MobileSystems3.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 6800,
+   "y": 0,
+   "title": "Light: Systems, end"
+  },
+  "MobileProjects.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 8210,
+   "y": 0,
+   "title": "Light: Projects"
+  },
+  "MobileSystemsDark.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 5860,
+   "y": 964,
+   "title": "Dark: Systems"
+  },
+  "MobileSystems2Dark.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 6330,
+   "y": 964,
+   "title": "Dark: Systems, scrolled"
+  },
+  "MobileSystems3Dark.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 6800,
+   "y": 964,
+   "title": "Dark: Systems, end"
+  },
+  "MobileProjectsDark.dc.html": {
+   "w": 390,
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "x": 8210,
+   "y": 964,
+   "title": "Dark: Projects"
+  }
+ },
+ "order": [
+  "AI.dc.html",
+  "AIDark.dc.html",
+  "Mobile.dc.html",
+  "MobileAbout.dc.html",
+  "MobileEducation.dc.html",
+  "MobileResearch.dc.html",
+  "MobileWriting.dc.html",
+  "MobileRedis.dc.html",
+  "MobileSystems.dc.html",
+  "MobileSystems2.dc.html",
+  "MobileSystems3.dc.html",
+  "MobileExperience.dc.html",
+  "MobileRole.dc.html",
+  "MobileProjects.dc.html",
+  "MobileContact.dc.html",
+  "MobileDark.dc.html",
+  "MobileAboutDark.dc.html",
+  "MobileEducationDark.dc.html",
+  "MobileResearchDark.dc.html",
+  "MobileWritingDark.dc.html",
+  "MobileRedisDark.dc.html",
+  "MobileSystemsDark.dc.html",
+  "MobileSystems2Dark.dc.html",
+  "MobileSystems3Dark.dc.html",
+  "MobileExperienceDark.dc.html",
+  "MobileRoleDark.dc.html",
+  "MobileProjectsDark.dc.html",
+  "MobileContactDark.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
