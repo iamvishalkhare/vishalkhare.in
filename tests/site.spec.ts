@@ -144,9 +144,33 @@ test("the bottom bar marks the current section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const bar = page.getByRole("navigation", { name: "Sections" });
-  for (const name of ["Research", "Work", "Contact", "Home"]) {
+  for (const name of ["Research", "Systems", "Work", "Contact", "Home"]) {
     await bar.getByRole("link", { name }).click();
     await expect(bar.getByRole("link", { name })).toHaveAttribute("aria-current", "true");
+  }
+});
+
+test("the Research tab stays marked through Writing", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator("#writing").evaluate((el) => el.scrollIntoView());
+  await expect(page.locator(".tabs a[aria-current]")).toHaveText("Research");
+});
+
+test("bottom bar labels stay apart on every phone width", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 340, 360, 375, 390, 412, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { gaps, widths } = await page.locator(".tabs a").evaluateAll((tabs) => {
+      const labels = tabs.map((tab) => tab.querySelector("span")!.getBoundingClientRect());
+      return {
+        gaps: labels.slice(1).map((label, i) => label.left - labels[i].right),
+        widths: tabs.map((tab) => tab.getBoundingClientRect().width),
+      };
+    });
+    expect(Math.min(...gaps), `label gap at ${width}px`).toBeGreaterThanOrEqual(4);
+    expect(Math.min(...widths), `tab width at ${width}px`).toBeGreaterThanOrEqual(44);
   }
 });
 

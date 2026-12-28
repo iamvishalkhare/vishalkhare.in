@@ -3,7 +3,7 @@ export {};
 // Marks the current section in the bottom bar on small screens.
 const tabs = [...document.querySelectorAll<HTMLAnchorElement>(".tabs a")];
 const partOf: Record<string, string> = {
-  systems: "experience",
+  writing: "research",
   projects: "experience",
   toolbox: "experience",
 };
