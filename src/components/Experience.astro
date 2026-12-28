@@ -20,8 +20,8 @@ const span = (job: (typeof jobs)[number]) => {
     </span>
   </p>
   <ol class="panels">
-    {panels.map((p, i) => (
-      <li class:list={["panel", { study: p.study, on: p.id === open }]} style={`--s:${i}`}>
+    {panels.map((p) => (
+      <li class:list={["panel", { study: p.study, on: p.id === open }]}>
         <button type="button" aria-expanded={p.id === open ? "true" : "false"}>
           <small>
             <i>{p.dates.slice(0, 4)}</i>

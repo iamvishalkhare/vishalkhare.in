@@ -415,9 +415,6 @@ textarea {
   .panel a + .note {
     margin-top: 0;
   }
-  .panels.waiting .panel {
-    clip-path: inset(0 100% 0 0);
-  }
 }
 @media (min-width: 1081px) {
   .panels {
@@ -512,9 +509,6 @@ textarea {
   .panel a + .note {
     margin-top: 4px;
   }
-  .panels.waiting .panel {
-    clip-path: inset(100% 0 0 0);
-  }
 
   /* Without JavaScript every panel is laid out open */
   html:not(.js) .panels {
@@ -540,12 +534,6 @@ textarea {
     visibility: visible;
     transform: none;
   }
-}
-.panels.waiting.go .panel {
-  clip-path: inset(0);
-  transition:
-    flex-grow 0.6s var(--spring),
-    clip-path 0.7s var(--spring) calc(var(--s) * 70ms);
 }
 
 /* Contact */

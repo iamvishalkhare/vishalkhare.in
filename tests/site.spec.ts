@@ -96,6 +96,24 @@ test("theme follows the device, then remembers the visitor's choice", async ({ p
   await expect(root).toHaveAttribute("data-theme", "dark");
 });
 
+for (const [name, size] of Object.entries({ phone, desktop }))
+  test(`panels show at once with Barclays open and stay that way: ${name}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    await page.locator(".panels").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    const look = () =>
+      page.evaluate(() => ({
+        open: [...document.querySelectorAll(".panel.on b")].map((b) => b.textContent),
+        hidden: [...document.querySelectorAll(".panel")].filter((panel) => {
+          const { clipPath, opacity, visibility } = getComputedStyle(panel);
+          return clipPath !== "none" || opacity !== "1" || visibility !== "visible";
+        }).length,
+      }));
+    expect(await look()).toEqual({ open: ["Barclays"], hidden: 0 });
+    await page.waitForTimeout(1600);
+    expect(await look()).toEqual({ open: ["Barclays"], hidden: 0 });
+  });
+
 test("panels open on hover on desktop", async ({ page }) => {
   await page.setViewportSize(desktop);
   await page.goto("/");
