@@ -1,0 +1,84 @@
+---
+import { jobs, panels } from "../data/site";
+
+const open = panels[panels.length - 1].id;
+const span = (job: (typeof jobs)[number]) => {
+  const start = job.roles[job.roles.length - 1].dates.split(" – ")[0];
+  const end = job.roles[0].dates.split(" – ")[1];
+  return `${start} – ${end}`;
+};
+---
+
+<section class="exp" id="experience">
+  <h2>Experience and education</h2>
+  <p class="legend">
+    <span>
+      <i></i>Working
+    </span>
+    <span>
+      <i class="study"></i>Studying
+    </span>
+  </p>
+  <ol class="panels">
+    {panels.map((p, i) => (
+      <li class:list={["panel", { study: p.study, on: p.id === open }]} style={`--s:${i}`}>
+        <button type="button" aria-expanded={p.id === open ? "true" : "false"}>
+          <small>
+            <i>{p.dates.slice(0, 4)}</i>
+            <span>{p.dates}</span>
+          </small>
+          <b>{p.name}</b>
+        </button>
+        <div class="inside">
+          <div>
+            <p class="years">{p.dates}</p>
+            <p class="title">{p.title}</p>
+            <p class="text">{p.text}</p>
+            {!p.study && <a href={`#job-${p.id}`}>See the full role</a>}
+            {p.note && <p class="note">{p.note}</p>}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="jobs-head">
+    <p>Tap a role for the details.</p>
+    <button type="button" class="all" aria-expanded="false">
+      Open all
+    </button>
+  </div>
+  {jobs.map((job) => (
+    <div class="job" id={`job-${job.id}`}>
+      <h3>
+        <span class="org">{job.org}</span>
+        <button type="button" aria-expanded="false" aria-controls={`roles-${job.id}`}>
+          <span>
+            <b>{job.org}</b>
+            <small>{job.roles[0].title}</small>
+            <small class="when">{span(job)}</small>
+          </span>
+          <i aria-hidden="true" />
+        </button>
+      </h3>
+      <div class="roles" id={`roles-${job.id}`}>
+        <div>
+          {job.roles.map((r) => (
+            <div class="role">
+              <h4>{r.title}</h4>
+              <p class="when">
+                {r.dates}, {job.city}
+              </p>
+              <ul>
+                {r.points.map((p) => (
+                  <li>
+                    <b>{p.label}.</b> {p.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</section>

@@ -1,0 +1,721 @@
+/* Shared by every screen size. Layout lives in mobile.css and desktop.css. */
+@font-face {
+  font-family: "Geist";
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* Close match for Geist, so text doesn't jump when the font arrives. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 104%;
+  ascent-override: 97%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --bg: #fff;
+  --ink: #111;
+  --muted: #555;
+  --line: #dcdcdc;
+  --soft: #f0f0ee;
+  --dot: #b4b4b4;
+  --accent: #b93800;
+  --orange: #ff4f00;
+  --black: #111;
+  --systems: #111;
+  --spring: cubic-bezier(0.3, 1, 0.3, 1);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #111;
+  --ink: #f3f3f1;
+  --muted: #b0b0b0;
+  --line: #3b3b3b;
+  --soft: #1e1e1e;
+  --dot: #6d6d6d;
+  --accent: #ff7a3d;
+  --black: #1e1e1e;
+  --systems: #000;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Geist", "Geist Fallback", system-ui, sans-serif;
+  font-size: 17px;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+h4,
+b,
+dt,
+strong {
+  font-weight: 600;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h2 {
+  line-height: 1;
+}
+ul,
+ol {
+  list-style: none;
+}
+img,
+svg,
+canvas {
+  display: block;
+}
+img {
+  max-width: 100%;
+}
+i,
+em {
+  font-style: normal;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+a,
+button,
+input,
+textarea {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.res :focus-visible {
+  outline-color: currentColor;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 9;
+  padding: 13px 18px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.skip:focus {
+  top: 12px;
+}
+.tagline {
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.theme {
+  display: grid;
+  place-items: center;
+}
+
+/* Text links with an arrow */
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.go svg {
+  flex: none;
+  transition: transform 0.2s;
+}
+
+/* About */
+.portrait {
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.edu li,
+.certs li {
+  position: relative;
+  padding-left: 17px;
+}
+.edu li::before,
+.certs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.badged {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  align-items: center;
+}
+.badged img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* The dot follows the text, which is centred beside its badge */
+.certs .badged::before {
+  display: none;
+}
+.badged > :first-child {
+  position: relative;
+  justify-self: start;
+}
+.badged > :first-child::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: -17px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+/* Research */
+.res {
+  background: var(--orange);
+  color: #111;
+}
+
+/* Writing */
+.write {
+  background: var(--soft);
+}
+.write a {
+  text-decoration: none;
+}
+.write .src {
+  display: block;
+  font-size: 15px;
+}
+.write b {
+  display: block;
+}
+.redis small {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Systems */
+.sys {
+  background: var(--systems);
+  color: #fff;
+}
+.sys article {
+  border-top: 1px solid #4a4a4a;
+}
+.sys .org {
+  color: #bdbdbd;
+}
+.sys .desc {
+  color: #c6c6c4;
+  text-wrap: pretty;
+}
+.sys strong {
+  color: #fff;
+}
+
+/* Experience and education panels */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  font-size: 16px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.legend i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.legend .study {
+  background: var(--orange);
+}
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+}
+.panel.study {
+  background: var(--orange);
+  color: #111;
+}
+.panel button {
+  display: flex;
+  text-align: left;
+}
+.panel button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -7px;
+}
+.panel a:focus-visible {
+  outline-color: currentColor;
+}
+.panel button b {
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.panel .title {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.panel .note {
+  align-self: stretch;
+  border-top: 1px solid;
+}
+.panel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+/* One layout for tablets and phones, another (below) from 1081px up */
+@media (max-width: 1080px) {
+  .panels {
+    margin: 20px 0 40px;
+    container-type: inline-size;
+  }
+  .panel {
+    margin-bottom: 4px;
+  }
+  .panel button {
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 16px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .panel button b {
+    font-size: clamp(17.5px, 6cqi, 21px);
+  }
+  .panel small {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .panel small i,
+  .panel .years {
+    display: none;
+  }
+  .panel .inside {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.4s var(--spring),
+      opacity 0.25s,
+      visibility 0s 0.4s;
+  }
+  .panel.on .inside,
+  html:not(.js) .panel .inside {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.4s var(--spring),
+      opacity 0.4s 0.1s,
+      visibility 0s;
+  }
+  .panel .inside > div {
+    overflow: hidden;
+  }
+  .panel .title {
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .panel .text {
+    max-width: 62ch;
+    margin-top: 5px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .panel .text:last-child {
+    margin-bottom: 14px;
+  }
+  .panel a {
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+  .panel .note {
+    margin: 10px 0 14px;
+    padding-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .panel a + .note {
+    margin-top: 0;
+  }
+  .panels.waiting .panel {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@media (min-width: 1081px) {
+  .panels {
+    display: flex;
+    gap: 5px;
+    height: 430px;
+    margin: 26px 0 40px;
+    container-type: inline-size;
+  }
+  .panel {
+    flex: 1 1 0;
+    transition: flex-grow 0.6s var(--spring);
+  }
+  .panel.on {
+    flex-grow: 6.2;
+  }
+  .panel button {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(100%, 92px);
+    padding: 18px 0 20px 18px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .panel small {
+    font-size: 17px;
+  }
+  .panel small span {
+    display: none;
+  }
+  .panel button b {
+    font-size: 31px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .panel .inside {
+    position: absolute;
+    inset: 0 auto 0 96px;
+    /* The width of an open panel, so the text doesn't reflow while it opens */
+    width: calc((100cqi - 40px) * 0.4366 - 96px);
+    padding: 16px 24px 20px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(26px);
+    transition:
+      opacity 0.15s,
+      transform 0.15s,
+      visibility 0s 0.15s;
+  }
+  .panel.on .inside {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.4s 0.22s,
+      transform 0.5s 0.2s;
+  }
+  .panel .inside > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+  }
+  .panel .years {
+    margin-bottom: auto;
+    font-size: clamp(44px, 4.6cqi, 64px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .panel .title {
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .panel .text {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .panel a {
+    margin-top: 6px;
+  }
+  .panel .note {
+    margin-top: 14px;
+    padding-top: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .panel a + .note {
+    margin-top: 4px;
+  }
+  .panels.waiting .panel {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  /* Without JavaScript every panel is laid out open */
+  html:not(.js) .panels {
+    display: block;
+    height: auto;
+  }
+  html:not(.js) .panel {
+    margin-bottom: 5px;
+  }
+  html:not(.js) .panel button {
+    position: static;
+    width: 100%;
+  }
+  html:not(.js) .panel button b {
+    writing-mode: initial;
+    transform: none;
+  }
+  html:not(.js) .panel .inside {
+    position: static;
+    width: auto;
+    padding: 0 18px 18px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+.panels.waiting.go .panel {
+  clip-path: inset(0);
+  transition:
+    flex-grow 0.6s var(--spring),
+    clip-path 0.7s var(--spring) calc(var(--s) * 70ms);
+}
+
+/* Contact */
+.contact {
+  background: var(--black);
+  color: #fff;
+}
+.contact h2 {
+  letter-spacing: -0.035em;
+}
+.big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 34px;
+  border-radius: 30px;
+  background: var(--orange);
+  color: #111;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  background: var(--black);
+  color: #fff;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.form {
+  display: grid;
+  gap: 24px;
+}
+.form label {
+  font-weight: 500;
+}
+.form input,
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1.5px solid #8a8a8a;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  appearance: none;
+}
+.form textarea {
+  resize: vertical;
+}
+.form input:focus,
+.form textarea:focus {
+  outline: 0;
+  border-color: var(--orange);
+  box-shadow: 0 1.5px 0 var(--orange);
+}
+.form [aria-invalid="true"] {
+  border-color: #ff8a55;
+}
+.form .error {
+  display: block;
+  color: #ffa27a;
+  font-size: 15px;
+}
+.form .send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+}
+.form button {
+  min-height: 54px;
+  padding: 0 40px;
+  border-radius: 27px;
+  background: var(--orange);
+  color: #111;
+  font-weight: 600;
+}
+.form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.form .status {
+  flex: 1 1 220px;
+  color: #d0d0d0;
+}
+
+/* 404 page */
+.lost {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 100svh;
+  padding: 24px max(24px, calc(50% - 640px));
+}
+.lost h1 {
+  font-size: clamp(120px, 34vw, 380px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+.lost .tagline {
+  font-size: clamp(25px, 3vw, 40px);
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--accent);
+  }
+  .theme:hover {
+    color: var(--accent);
+  }
+  .go:hover,
+  a:hover .go {
+    text-decoration-thickness: 2px;
+  }
+  .go:hover svg,
+  a:hover .go svg {
+    transform: translate(2px, -2px);
+  }
+  .write a:hover,
+  .panel a:hover {
+    color: inherit;
+  }
+  .contact a:hover,
+  footer a:hover {
+    color: #ff8a55;
+  }
+  .contact .big:hover,
+  .form button:hover:not(:disabled) {
+    background: #fff;
+    color: #111;
+  }
+  .lost .big:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  .row {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+@media print {
+  canvas,
+  .tabs,
+  .theme,
+  .deck-nav {
+    display: none !important;
+  }
+}

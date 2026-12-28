@@ -1,0 +1,38 @@
+---
+import Arrow from "./Arrow.astro";
+import Deck from "./Deck.astro";
+import { research } from "../data/site";
+---
+
+<section class="res" id="research">
+  <h2>Research</h2>
+  <Deck label="Research" count={research.length}>
+    {research.map((r) => (
+      <article>
+        <h3>{r.title}</h3>
+        <p class="by">
+          <span>
+            {r.kind}
+            <span class="sep">.</span>
+          </span>{" "}
+          <span>
+            {r.role}
+            <span class="sep">.</span>
+          </span>
+        </p>
+        <dl>
+          {r.points.map((p) => (
+            <div>
+              <dt>{p.label}</dt>
+              <dd>{p.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="go" href={r.url} target="_blank" rel="noopener">
+          {r.linkText}
+          <Arrow />
+        </a>
+      </article>
+    ))}
+  </Deck>
+</section>

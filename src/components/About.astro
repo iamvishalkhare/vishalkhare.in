@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import ace from "../assets/ace.png";
+import oracle from "../assets/oracle.png";
+import portrait from "../assets/portrait.webp";
+import { about, credentials, education } from "../data/site";
+
+const badges = { ace, oracle };
+---
+
+<section class="about" id="about">
+  <h2>About</h2>
+  <Image
+    class="portrait"
+    src={portrait}
+    widths={[340, 520, 700, 960]}
+    sizes="(max-width: 900px) min(83vw, 420px), 510px"
+    quality={78}
+    alt="Vishal Khare smiling in red-tinted sunglasses and a charcoal jumper, holding a coffee"
+  />
+  <div class="about-text">
+    {about.map((text) => (
+      <p class="lead">{text}</p>
+    ))}
+    <div class="cols">
+      <div>
+        <h3>Education</h3>
+        <ul class="edu">
+          {education.map((e) => (
+            <li>
+              <b>
+                {e.school}
+                <span class="sep">.</span>
+              </b>{" "}
+              <span class="line">
+                {e.degree}
+                <span class="sep">,</span>
+              </span>{" "}
+              <span class="line dates">
+                {e.dates}
+                <span class="sep">.</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Patents &amp; Certifications</h3>
+        <ul class="certs">
+          {credentials.map((c) => (
+            <li class:list={{ badged: c.badge }}>
+              {c.url ? (
+                <a href={c.url} target="_blank" rel="noopener">
+                  {c.title}
+                </a>
+              ) : (
+                <span>{c.title}</span>
+              )}
+              {c.badge && (
+                <Image
+                  src={badges[c.badge]}
+                  width={120}
+                  height={120}
+                  fit="contain"
+                  alt={c.badgeAlt ?? ""}
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

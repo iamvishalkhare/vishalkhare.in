@@ -1,0 +1,29 @@
+---
+import Arrow from "./Arrow.astro";
+import Deck from "./Deck.astro";
+import { projects } from "../data/site";
+---
+
+<section class="proj" id="projects">
+  <h2>Projects</h2>
+  <Deck label="Projects" count={projects.length}>
+    {projects.map((p) => (
+      <article>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+        {p.url && (
+          <a
+            class="go"
+            href={p.url}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${p.linkText}: ${p.title}`}
+          >
+            {p.linkText}
+            <Arrow />
+          </a>
+        )}
+      </article>
+    ))}
+  </Deck>
+</section>

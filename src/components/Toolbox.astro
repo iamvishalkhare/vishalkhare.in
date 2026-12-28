@@ -1,0 +1,15 @@
+---
+import { toolbox } from "../data/site";
+---
+
+<section class="tools" id="toolbox">
+  <h2>Toolbox</h2>
+  <dl>
+    {toolbox.map((t) => (
+      <div>
+        <dt>{t.group}</dt>
+        <dd>{t.items}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

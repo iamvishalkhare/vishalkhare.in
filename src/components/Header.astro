@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+
+const links = [
+  ["about", "About"],
+  ["research", "Research"],
+  ["writing", "Writing"],
+  ["systems", "Systems"],
+  ["experience", "Experience"],
+  ["contact", "Contact"],
+];
+---
+
+<header class="top">
+  <a class="brand" href="#top">
+    {site.name}
+  </a>
+  <nav aria-label="Main">
+    {links.map(([id, name]) => (
+      <a href={`#${id}`}>{name}</a>
+    ))}
+  </nav>
+  <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">
+    <Icon name="moon" />
+  </button>
+</header>

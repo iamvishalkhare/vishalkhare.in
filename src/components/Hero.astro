@@ -1,0 +1,21 @@
+---
+import Profiles from "./Profiles.astro";
+import { site } from "../data/site";
+---
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <div>
+      <h1>{site.name}</h1>
+      <p class="tagline">{site.tagline}</p>
+    </div>
+    <div class="hero-side">
+      <p class="lead">{site.intro}</p>
+      <Profiles />
+    </div>
+  </div>
+  <canvas
+    role="img"
+    aria-label="Tangled lines gather into one even band, then fan out in order"
+  ></canvas>
+</section>

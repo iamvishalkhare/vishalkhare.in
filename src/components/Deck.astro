@@ -1,0 +1,31 @@
+---
+// A plain row of articles on desktop, swipeable cards with arrows on small screens.
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  count: number;
+}
+const { label, count } = Astro.props;
+---
+
+<div class="deck">
+  <div class="row" role="group" aria-label={label}>
+    <slot />
+  </div>
+  <div class="deck-nav">
+    <span class="pips" aria-hidden="true">
+      {Array.from({ length: count }, () => (
+        <i />
+      ))}
+    </span>
+    <span class="arrows">
+      <button type="button" class="previous" aria-label={`Previous in ${label}`}>
+        <Icon name="previous" />
+      </button>
+      <button type="button" class="next" aria-label={`Next in ${label}`}>
+        <Icon name="next" />
+      </button>
+    </span>
+  </div>
+</div>

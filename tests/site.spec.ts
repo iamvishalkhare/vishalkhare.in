@@ -1,0 +1,198 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const phone = { width: 390, height: 844 };
+const desktop = { width: 1440, height: 900 };
+
+const watchErrors = (page: Page) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  return errors;
+};
+
+for (const width of [320, 360, 390, 768, 900, 901, 1024, 1080, 1081, 1440, 1920]) {
+  test(`nothing overflows or is cut off at ${width}px`, async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    const outside = await page.evaluate(() =>
+      [...document.querySelectorAll("h1,h2,h3,h4,p,li,dt,dd,b,a,button")]
+        .filter((el) => !el.closest(".row, .skip, .inside, .roles") && el.getClientRects().length)
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          return box.right > innerWidth + 1 || box.left < -8;
+        })
+        .map((el) => `${el.tagName} ${el.textContent?.slice(0, 40)}`),
+    );
+    expect(outside).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("text inside every open panel fits", async ({ page }) => {
+  for (const width of [1081, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const cut = await page.evaluate(() =>
+      [...document.querySelectorAll(".inside > div")]
+        .filter((el) => el.scrollHeight > el.clientHeight + 1)
+        .map((el) => el.textContent?.slice(0, 40)),
+    );
+    expect(cut, `at ${width}px`).toEqual([]);
+  }
+});
+
+for (const [name, viewport] of Object.entries({ phone, desktop }))
+  for (const colorScheme of ["light", "dark"] as const)
+    test(`no accessibility violations: ${name}, ${colorScheme}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/");
+      if (name === "phone") await page.getByRole("button", { name: "Open all" }).click();
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      expect(
+        violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+      ).toEqual([]);
+    });
+
+test("touch targets on phones are at least 44px tall", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.goto("/");
+  const short = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll(
+        ".tabs a, .theme, .arrows button, .soc a, .big, .panel button, .job h3 button, .all, footer a, .row .go",
+      ),
+    ]
+      .filter((el) => el.getClientRects().length)
+      .map(
+        (el) => [el.textContent?.trim().slice(0, 30), el.getBoundingClientRect().height] as const,
+      )
+      .filter(([, height]) => height < 44),
+  );
+  expect(short).toEqual([]);
+});
+
+test("theme follows the device, then remembers the visitor's choice", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+});
+
+test("panels open on hover on desktop", async ({ page }) => {
+  await page.setViewportSize(desktop);
+  await page.goto("/");
+  const panel = page.locator(".panel", { hasText: "BNY Mellon" });
+  await panel.scrollIntoViewIfNeeded();
+  await panel.hover();
+  await expect(panel).toHaveClass(/on/);
+  await expect(panel.getByRole("button")).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".panel.on")).toHaveCount(1);
+});
+
+test("panels, jobs and role links work by keyboard and tap on phones", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const panel = page.locator(".panel", { hasText: "TATA 1mg" }).first();
+  await panel.getByRole("button").click();
+  await expect(panel).toHaveClass(/on/);
+  await panel.getByRole("link", { name: "See the full role" }).click();
+  const job = page.locator("#job-mg");
+  await expect(job).toHaveClass(/open/);
+  await expect(job.getByText("Engineering Manager").last()).toBeInViewport();
+  const button = page.locator("#job-bny h3 button");
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "Open all" }).click();
+  await expect(page.locator(".job.open")).toHaveCount(5);
+});
+
+test("swipeable cards reach the last card with the arrows", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const next = page.getByRole("button", { name: "Next in Projects" });
+  for (let i = 1; i <= 3; i++) {
+    await next.click();
+    await expect(page.locator(".proj .pips i").nth(i)).toHaveClass(/on/);
+  }
+  await expect(next).toBeDisabled();
+  await expect(page.locator(".proj article").last()).toBeInViewport();
+});
+
+test("the bottom bar marks the current section", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const bar = page.getByRole("navigation", { name: "Sections" });
+  for (const name of ["Research", "Work", "Contact", "Home"]) {
+    await bar.getByRole("link", { name }).click();
+    await expect(bar.getByRole("link", { name })).toHaveAttribute("aria-current", "true");
+  }
+});
+
+test("all text is readable without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: phone });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("#roles-lib li").last()).toBeVisible();
+  await expect(page.locator(".panel .text").first()).toBeVisible();
+  await context.close();
+});
+
+test("content rules: no email, Twitter or GitHub links, except Rake", async ({ page }) => {
+  await page.goto("/");
+  const html = await page.content();
+  expect(html).not.toContain("mailto:");
+  expect(html).not.toMatch(/[\w.+-]+@(gmail|outlook|yahoo)\./i);
+  const links = await page
+    .locator("a")
+    .evaluateAll((a) => a.map((el) => (el as HTMLAnchorElement).href));
+  expect(links.filter((l) => /\/\/(www\.)?(twitter|x)\.com/.test(l))).toEqual([]);
+  expect(links.filter((l) => l.includes("github"))).toEqual([
+    "https://github.com/iamvishalkhare/rake",
+  ]);
+});
+
+test("first load stays under 400 KB, with under 20 KB of JavaScript", async ({ page, request }) => {
+  await page.setViewportSize(phone);
+  const urls: string[] = [];
+  page.on("request", (r) => urls.push(r.url()));
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(urls.filter((u) => !u.startsWith("http://localhost:4321/"))).toEqual([]);
+  let total = 0;
+  let scripts = 0;
+  for (const url of new Set(urls)) {
+    const size = (await (await request.get(url)).body()).length;
+    total += size;
+    if (url.endsWith(".js")) scripts += size;
+  }
+  // Uncompressed sizes, so the real transfer is smaller still.
+  expect(total).toBeLessThan(400_000);
+  expect(scripts).toBeLessThan(20_000);
+});
+
+test("unknown addresses get the 404 page", async ({ page }) => {
+  const response = await page.goto("/404.html");
+  expect(response?.ok()).toBe(true);
+  await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
+});

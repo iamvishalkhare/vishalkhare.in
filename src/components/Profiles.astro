@@ -1,0 +1,16 @@
+---
+import { profiles } from "../data/site";
+
+interface Props {
+  except?: string;
+}
+const shown = profiles.filter((p) => p.name !== Astro.props.except);
+---
+
+<div class="soc">
+  {shown.map((p) => (
+    <a href={p.url} target="_blank" rel="noopener me">
+      {p.name}
+    </a>
+  ))}
+</div>

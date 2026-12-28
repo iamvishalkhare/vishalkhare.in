@@ -1,0 +1,35 @@
+---
+import Arrow from "./Arrow.astro";
+import ContactForm from "./ContactForm.astro";
+import Profiles from "./Profiles.astro";
+import { contact, profiles } from "../data/site";
+
+const linkedin = profiles.find((p) => p.name === "LinkedIn")!.url;
+---
+
+<section class="contact" id="contact">
+  <div class="contact-text">
+    <h2>Write to me</h2>
+    <p class="lead">
+      {contact.formEnabled
+        ? "Leave a question or a hello and it reaches my inbox."
+        : "Have a question, or just want to say hello? LinkedIn is the best place to reach me."}
+    </p>
+    {contact.formEnabled && <Profiles />}
+  </div>
+  {contact.formEnabled ? (
+    <ContactForm />
+  ) : (
+    <div class="contact-links">
+      <a class="big" href={linkedin} target="_blank" rel="noopener me">
+        Message me on LinkedIn
+        <Arrow />
+      </a>
+      <Profiles except="LinkedIn" />
+    </div>
+  )}
+</section>
+<footer>
+  <span>Vishal Khare</span>
+  <a href="#top">Back to top</a>
+</footer>

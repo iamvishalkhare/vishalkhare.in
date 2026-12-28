@@ -1,0 +1,42 @@
+---
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Research from "../components/Research.astro";
+import Systems from "../components/Systems.astro";
+import TabBar from "../components/TabBar.astro";
+import Toolbox from "../components/Toolbox.astro";
+import Writing from "../components/Writing.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <a class="skip" href="#about">
+    Skip to content
+  </a>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Research />
+    <Writing />
+    <Systems />
+    <Experience />
+    <Projects />
+    <Toolbox />
+    <Contact />
+  </main>
+  <TabBar />
+</Base>
+
+<script>
+  import "../scripts/theme";
+  import "../scripts/lines";
+  import "../scripts/panels";
+  import "../scripts/jobs";
+  import "../scripts/decks";
+  import "../scripts/tabs";
+</script>

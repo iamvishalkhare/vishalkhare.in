@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+
+const tabs = [
+  ["top", "Home", "home"],
+  ["about", "About", "about"],
+  ["research", "Research", "research"],
+  ["writing", "Writing", "writing"],
+  ["experience", "Work", "work"],
+  ["contact", "Contact", "contact"],
+] as const;
+---
+
+<nav class="tabs" aria-label="Sections">
+  {tabs.map(([id, name, icon]) => (
+    <a href={`#${id}`}>
+      <Icon name={icon} />
+      <span>{name}</span>
+    </a>
+  ))}
+</nav>

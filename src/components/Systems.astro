@@ -1,0 +1,19 @@
+---
+import { systems } from "../data/site";
+
+// Splits on **bold** markers: odd parts are the bold ones.
+const parts = (text: string) => text.split("**");
+---
+
+<section class="sys" id="systems">
+  <h2>Systems I’ve built and scaled</h2>
+  {systems.map((s) => (
+    <article>
+      <p class="org">{s.org}</p>
+      <h3>{s.title}</h3>
+      <p class="desc">
+        {parts(s.text).map((t, i) => (i % 2 ? <strong>{t}</strong> : <Fragment>{t}</Fragment>))}
+      </p>
+    </article>
+  ))}
+</section>

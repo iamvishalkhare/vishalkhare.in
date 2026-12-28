@@ -1,0 +1,46 @@
+---
+import Arrow from "./Arrow.astro";
+import { posts, profiles, redis } from "../data/site";
+
+const medium = profiles.find((p) => p.name === "Medium")!.url;
+---
+
+<section class="write" id="writing">
+  <h2>Writing and talks</h2>
+  <a class="more" href={medium} target="_blank" rel="noopener">
+    All posts on Medium
+  </a>
+  <div class="pubs">
+    {posts.map((p) => (
+      <a href={p.url} target="_blank" rel="noopener">
+        <span class="src">
+          {p.kind}, {p.source}
+        </span>
+        <b>{p.title}</b>
+        <em class="go">
+          {p.kind === "Video" ? "Watch the video" : "Read the blog"}
+          <Arrow />
+        </em>
+      </a>
+    ))}
+  </div>
+  <div class="redis">
+    <div class="redis-head">
+      <h3>Working with Redis</h3>
+      <p>{redis.intro}</p>
+    </div>
+    <div class="redis-posts">
+      {redis.posts.map((p) => (
+        <a href={p.url} target="_blank" rel="noopener">
+          <i>{p.step}</i>
+          <b>{p.title}</b>
+          {p.note && <small>{p.note}</small>}
+          <em class="go">
+            Read the blog
+            <Arrow />
+          </em>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
