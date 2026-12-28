@@ -54,7 +54,8 @@ for (const [name, viewport] of Object.entries({ phone, desktop }))
   for (const colorScheme of ["light", "dark"] as const)
     test(`no accessibility violations: ${name}, ${colorScheme}`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript((theme) => localStorage.setItem("theme", theme), colorScheme);
       await page.goto("/");
       if (name === "phone") await page.getByRole("button", { name: "Open all" }).click();
       const { violations } = await new AxeBuilder({ page })
@@ -83,17 +84,25 @@ test("touch targets on phones are at least 44px tall", async ({ page }) => {
   expect(short).toEqual([]);
 });
 
-test("theme follows the device, then remembers the visitor's choice", async ({ page }) => {
+test("opens in light even on a dark device, then remembers the visitor's choice", async ({
+  page,
+}) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/");
   const root = page.locator("html");
-  await expect(root).toHaveAttribute("data-theme", "dark");
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(root).toHaveAttribute("data-theme", "light");
+  const bar = page.locator('meta[name="theme-color"]');
+  for (const path of ["/", "/404.html"]) {
+    await page.goto(path);
+    await expect(root).toHaveAttribute("data-theme", "light");
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(bar).toHaveAttribute("content", "#ffffff");
+  }
+  await page.goto("/");
   await page.getByRole("button", { name: "Dark mode" }).click();
   await expect(root).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await expect(bar).toHaveAttribute("content", "#111111");
 });
 
 for (const [name, size] of Object.entries({ phone, desktop }))

@@ -35,11 +35,11 @@ const person = {
     <script is:inline>
       // Runs before the first paint, so the page never flashes the wrong theme.
       (() => {
-        let saved;
+        // Light unless the visitor chose dark here before, whatever their device is set to.
+        let dark = false;
         try {
-          saved = localStorage.getItem("theme");
+          dark = localStorage.getItem("theme") === "dark";
         } catch {}
-        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         const root = document.documentElement;
         root.classList.add("js");
         root.dataset.theme = dark ? "dark" : "light";
