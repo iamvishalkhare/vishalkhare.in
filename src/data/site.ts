@@ -72,7 +72,6 @@ export const credentials: Credential[] = [
   },
   {
     title: "Google Cloud Certified Associate Cloud Engineer",
-    url: "https://www.credential.net/d7957e12-4ba0-4ff9-9f90-fc105765f6f5",
     badge: "ace",
     badgeAlt: "Google Cloud Associate Cloud Engineer badge",
   },
@@ -530,8 +529,6 @@ export const projects: Project[] = [
   {
     title: "DeputyDev",
     text: "AI coding assistant that reviews and generates code. Co-founded and taken to market as SaaS, September 2023 to September 2025.",
-    url: "https://deputydev.ai/",
-    linkText: "Visit the site",
   },
   {
     title: "Kandidly",

@@ -396,6 +396,45 @@
     padding-block: 10px;
     border-top: 1px solid #4a4a4a;
   }
+  /* The floating button takes over from the footer link */
+  .js footer a {
+    display: none;
+  }
+  .to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 0 0 0 1.5px var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.7);
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0s 0.25s,
+      background-color 0.2s;
+  }
+  .to-top.on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      background-color 0.2s;
+  }
+  .to-top:hover {
+    background: var(--orange);
+    color: #111;
+  }
 }
 /* Small laptops and landscape tablets */
 @media (min-width: 901px) and (max-width: 1140px) {

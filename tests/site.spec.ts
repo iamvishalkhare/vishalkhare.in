@@ -181,6 +181,32 @@ test("Research points down to Writing, just above the bottom bar", async ({ page
   await expect(cue).toBeHidden();
 });
 
+test("desktop has a floating button back to the top, phones do not", async ({ page }) => {
+  await page.setViewportSize(desktop);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const button = page.locator(".to-top");
+  await expect(button).toBeHidden();
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await expect(button).toBeVisible();
+  await expect(page.locator("footer a")).toBeHidden();
+  await button.click();
+  await expect(page.locator("h1")).toBeInViewport();
+  await expect(button).toBeHidden();
+  await page.setViewportSize(phone);
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await expect(button).toBeHidden();
+  await expect(page.locator("footer a")).toBeVisible();
+});
+
+test("DeputyDev and the Google Cloud certification have no link", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".proj article", { hasText: "DeputyDev" }).locator("a")).toHaveCount(0);
+  const certificate = page.locator(".certs li", { hasText: "Associate Cloud Engineer" });
+  await expect(certificate.locator("img")).toHaveCount(1);
+  await expect(certificate.locator("a")).toHaveCount(0);
+});
+
 test("bottom bar labels stay apart on every phone width", async ({ page }) => {
   await page.goto("/");
   for (const width of [320, 340, 360, 375, 390, 412, 430]) {
