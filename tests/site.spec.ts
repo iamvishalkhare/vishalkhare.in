@@ -84,6 +84,21 @@ test("touch targets on phones are at least 44px tall", async ({ page }) => {
   expect(short).toEqual([]);
 });
 
+for (const reducedMotion of ["no-preference", "reduce"] as const)
+  test(`the hero flows by itself on phones, motion: ${reducedMotion}`, async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.emulateMedia({ reducedMotion });
+    // Data Saver must not stop it either: the drawing downloads nothing.
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "connection", { value: { saveData: true } }),
+    );
+    await page.goto("/");
+    const picture = () =>
+      page.locator(".hero canvas").evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+    const before = await picture();
+    await expect.poll(async () => (await picture()) !== before).toBe(true);
+  });
+
 test("opens in light even on a dark device, then remembers the visitor's choice", async ({
   page,
 }) => {
@@ -278,7 +293,7 @@ test("first load stays under 400 KB, with under 20 KB of JavaScript", async ({ p
   const urls: string[] = [];
   page.on("request", (r) => urls.push(r.url()));
   await page.goto("/", { waitUntil: "networkidle" });
-  expect(urls.filter((u) => !u.startsWith("http://localhost:4321/"))).toEqual([]);
+  expect(urls.filter((u) => !u.startsWith(new URL("/", page.url()).href))).toEqual([]);
   let total = 0;
   let scripts = 0;
   for (const url of new Set(urls)) {

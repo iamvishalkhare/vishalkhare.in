@@ -1,6 +1,7 @@
 // The hero drawing: tangled lines gather into one band, then fan out in order.
 // They run left to right on desktop and top to bottom on small screens.
-import { small, still } from "./env";
+// It animates on every device by choice, including ones set to reduce motion.
+import { small } from "./env";
 
 type Line = {
   from: number;
@@ -18,8 +19,6 @@ type Line = {
 const canvas = document.querySelector<HTMLCanvasElement>(".hero canvas")!;
 const ctx = canvas.getContext("2d")!;
 const TAU = 6.283;
-const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-const calm = still || Boolean(saveData);
 
 const ease = (v: number) => {
   v = Math.max(0, Math.min(1, v));
@@ -153,7 +152,7 @@ const tick = (now: number) => {
   start();
 };
 const start = () => {
-  if (!frame && visible && !calm) frame = requestAnimationFrame(tick);
+  if (!frame && visible) frame = requestAnimationFrame(tick);
 };
 
 const paint = () => {
@@ -166,17 +165,9 @@ const touch = (e: PointerEvent) => {
   pointerX = e.clientX - box.left;
   pointerY = e.clientY - box.top;
   wantedPull = 1;
-  if (calm) {
-    pull = 1;
-    draw();
-  }
 };
 const release = () => {
   wantedPull = 0;
-  if (calm) {
-    pull = 0;
-    draw();
-  }
 };
 canvas.addEventListener("pointerdown", touch);
 canvas.addEventListener("pointermove", touch);
