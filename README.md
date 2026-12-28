@@ -14,5 +14,5 @@ Merging into `main` tests the site and publishes it. If a test fails, the live s
 
 - **Text and links:** `src/data/site.ts`. Desktop and mobile share it.
 - **Styles:** `src/styles/base.css` is shared, `mobile.css` applies up to 900px and `desktop.css` from 901px.
-- **Contact form:** set `formEnabled` and `formEndpoint` in `src/data/site.ts` once a backend exists.
+- **Contact form:** posts to an AWS Lambda function behind API Gateway, which emails the message and only accepts requests from https://vishalkhare.in. Turn it off with `formEnabled` in `src/data/site.ts`; a LinkedIn button takes its place.
 - **Sharing image and icons:** `scripts/make-images.mjs` redraws them.

@@ -611,6 +611,10 @@ footer a {
   color: #ffa27a;
   font-size: 15px;
 }
+.form .trap,
+html:not(.js) .form {
+  display: none;
+}
 .form .send {
   display: flex;
   flex-wrap: wrap;

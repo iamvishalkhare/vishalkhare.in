@@ -34,6 +34,11 @@ import { contact } from "../data/site";
     <textarea id="query" name="query" rows="5" aria-describedby="query-error"></textarea>
     <span class="error" id="query-error"></span>
   </p>
+  {/* Hidden from people. Bots fill it in, and the backend drops those messages. */}
+  <p class="trap" aria-hidden="true">
+    <label for="topic">Leave this empty</label>
+    <input id="topic" name="topic" tabindex="-1" autocomplete="off" />
+  </p>
   <div class="wide send">
     <button type="submit">Send</button>
     <p class="status" role="status"></p>

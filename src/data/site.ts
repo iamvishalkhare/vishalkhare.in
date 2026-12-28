@@ -16,8 +16,9 @@ export const site = {
 };
 
 export const contact = {
-  formEnabled: false,
-  formEndpoint: "",
+  formEnabled: true,
+  formEndpoint:
+    "https://3imnnh6u18.execute-api.ap-south-1.amazonaws.com/default/vishalkhare-say-hello",
 } as { formEnabled: boolean; formEndpoint: string };
 
 export const profiles = [

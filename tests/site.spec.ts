@@ -311,3 +311,55 @@ test("unknown addresses get the 404 page", async ({ page }) => {
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
 });
+
+const endpoint = "https://3imnnh6u18.execute-api.ap-south-1.amazonaws.com/**";
+const fillForm = async (page: Page, email = "ada@example.com") => {
+  await page.getByLabel("Name", { exact: true }).fill(" Ada Lovelace ");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Your query").fill("Hello there");
+};
+
+test("the contact form checks its fields before sending", async ({ page }) => {
+  let sent = 0;
+  await page.route(endpoint, (route) => (sent++, route.abort()));
+  await page.goto("/");
+  const send = page.getByRole("button", { name: "Send" });
+  await send.click();
+  await expect(page.getByText("Please add your name.")).toBeVisible();
+  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
+  for (const email of ["ada", "ada@example", "ada lovelace@example.com", "ada@example..com"]) {
+    await fillForm(page, email);
+    await send.click();
+    await expect(page.getByText("Please check this email address.")).toBeVisible();
+  }
+  await fillForm(page);
+  await page.getByLabel("Your query").fill("a".repeat(5001));
+  await send.click();
+  await expect(page.getByText("Please keep this under 5,000 characters.")).toBeVisible();
+  expect(sent).toBe(0);
+});
+
+test("the contact form sends the message, and keeps it if sending fails", async ({ page }) => {
+  const bodies: unknown[] = [];
+  let status = 502;
+  await page.route(endpoint, (route) => {
+    bodies.push(route.request().postDataJSON());
+    return route.fulfill({ status, json: {}, headers: { "Access-Control-Allow-Origin": "*" } });
+  });
+  await page.goto("/");
+  await expect(page.locator("#topic")).toBeHidden();
+  await fillForm(page);
+  const send = page.getByRole("button", { name: "Send" });
+  await send.click();
+  await expect(page.getByRole("status")).toContainText("That didn’t send.");
+  await expect(page.getByLabel("Your query")).toHaveValue("Hello there");
+  status = 200;
+  await send.click();
+  await expect(page.getByRole("status")).toContainText("Your message is on its way.");
+  await expect(page.getByLabel("Your query")).toHaveValue("");
+  const body = {
+    message: { sender_name: "Ada Lovelace", from: "ada@example.com", body: "Hello there" },
+    topic: "",
+  };
+  expect(bodies).toEqual([body, body]);
+});

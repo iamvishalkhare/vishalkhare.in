@@ -12,11 +12,16 @@ const missing: Record<string, string> = {
   query: "Please write your query.",
 };
 
+// The backend applies the same limits.
+const limits: Record<string, number> = { name: 100, email: 254, query: 5000 };
+const address = /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(\.[a-z\d-]+)+$/i;
+
 const problem = (field: Field) => {
   const value = field.value.trim();
   if (!value) return missing[field.name];
-  if (field.name === "email" && !/^\S+@\S+\.\S+$/.test(value))
-    return "Please check this email address.";
+  if (value.length > limits[field.name])
+    return `Please keep this under ${limits[field.name].toLocaleString("en")} characters.`;
+  if (field.name === "email" && !address.test(value)) return "Please check this email address.";
   return "";
 };
 const check = (field: Field) => {
@@ -42,11 +47,13 @@ form.addEventListener("submit", async (e) => {
   if (wrong.length) return wrong[0].focus();
   button.disabled = true;
   status.textContent = "Sending…";
+  const [name, email, query] = fields.map((f) => f.value.trim());
+  const topic = (form.elements.namedItem("topic") as HTMLInputElement).value;
   try {
     const response = await fetch(form.dataset.endpoint!, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(fields.map((f) => [f.name, f.value.trim()]))),
+      body: JSON.stringify({ message: { sender_name: name, from: email, body: query }, topic }),
     });
     if (!response.ok) throw new Error(String(response.status));
     form.reset();
