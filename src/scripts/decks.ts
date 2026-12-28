@@ -22,3 +22,9 @@ for (const deck of document.querySelectorAll<HTMLElement>(".deck")) {
   next.addEventListener("click", () => row.scrollTo({ left: (current + 1) * step() }));
   new ResizeObserver(update).observe(row);
 }
+
+// The arrow in the "Writing and talks" button bobs each time Research comes into view.
+const research = document.querySelector("#research")!;
+new IntersectionObserver(([entry]) => research.classList.toggle("in-view", entry.isIntersecting), {
+  threshold: 0.3,
+}).observe(research);

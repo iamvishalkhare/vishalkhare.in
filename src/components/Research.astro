@@ -1,6 +1,7 @@
 ---
 import Arrow from "./Arrow.astro";
 import Deck from "./Deck.astro";
+import Icon from "./Icon.astro";
 import { research } from "../data/site";
 ---
 
@@ -34,5 +35,12 @@ import { research } from "../data/site";
         </a>
       </article>
     ))}
+    {/* On phones, points visitors down to the section that has no tab of its own */}
+    <a slot="cue" class="cue" href="#writing">
+      <span>
+        Writing<span class="rest"> and talks</span>
+      </span>
+      <Icon name="down" />
+    </a>
   </Deck>
 </section>

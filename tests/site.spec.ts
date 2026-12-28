@@ -71,7 +71,7 @@ test("touch targets on phones are at least 44px tall", async ({ page }) => {
   const short = await page.evaluate(() =>
     [
       ...document.querySelectorAll(
-        ".tabs a, .theme, .arrows button, .soc a, .big, .panel button, .job h3 button, .all, footer a, .row .go",
+        ".tabs a, .cue, .theme, .arrows button, .soc a, .big, .panel button, .job h3 button, .all, footer a, .row .go",
       ),
     ]
       .filter((el) => el.getClientRects().length)
@@ -156,6 +156,29 @@ test("the Research tab stays marked through Writing", async ({ page }) => {
   await page.goto("/");
   await page.locator("#writing").evaluate((el) => el.scrollIntoView());
   await expect(page.locator(".tabs a[aria-current]")).toHaveText("Research");
+});
+
+test("Research points down to Writing, just above the bottom bar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const cue = page.locator(".cue");
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [740, 360],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.locator("#research").evaluate((el) => el.scrollIntoView());
+    await expect(cue, `at ${width}px`).toBeInViewport({ ratio: 1 });
+    const [below, bar] = await page.evaluate(() =>
+      [".res .deck-nav", ".tabs"].map((s) => document.querySelector(s)!.getBoundingClientRect()),
+    );
+    expect(below.bottom, `at ${width}px`).toBeLessThanOrEqual(bar.top + 1);
+    await cue.click();
+    await expect(page.getByRole("heading", { name: "Writing and talks" })).toBeInViewport();
+  }
+  await page.setViewportSize(desktop);
+  await expect(cue).toBeHidden();
 });
 
 test("bottom bar labels stay apart on every phone width", async ({ page }) => {

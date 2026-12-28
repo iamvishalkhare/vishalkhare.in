@@ -238,8 +238,37 @@
     font-size: 16px;
     line-height: 1.45;
   }
+  /* Stays just above the bottom bar while the cards are on screen */
   .res .deck-nav {
-    margin-top: 8px;
+    position: sticky;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    z-index: 2;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 8px var(--gutter);
+    background: var(--orange);
+  }
+  .cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px 0 16px;
+    border-radius: 22px;
+    background: #111;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .cue svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .cue:active {
+    background: #fff;
+    color: #111;
   }
   .res .pips i {
     background: rgb(17 17 17 / 0.38);
@@ -543,6 +572,21 @@
     scroll-padding-bottom: 72px;
   }
 }
+@media (max-width: 374px) {
+  .cue .rest {
+    display: none;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .in-view .cue svg {
+    animation: bob 1.3s ease-in-out 0.8s 3;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
 @media (max-width: 359px) {
   .tabs {
     padding-inline: 0;
@@ -568,6 +612,9 @@
   }
   .tabs a {
     height: 46px;
+  }
+  .res .deck-nav {
+    bottom: calc(47px + env(safe-area-inset-bottom));
   }
   .tabs svg {
     display: none;

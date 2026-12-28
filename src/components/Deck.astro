@@ -19,6 +19,7 @@ const { label, count } = Astro.props;
         <i />
       ))}
     </span>
+    <slot name="cue" />
     <span class="arrows">
       <button type="button" class="previous" aria-label={`Previous in ${label}`}>
         <Icon name="previous" />
